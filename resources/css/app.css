@@ -1,0 +1,200 @@
+
+header .btn {
+  min-width: 130px;
+  text-align: center;
+}
+
+nav a.btn {
+  transition: all 0.2s ease;
+}
+
+nav a.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Contenedor del grupo */
+.segmented-nav {
+  background: #f3f4f7;             /* gris suave */
+  border-radius: 999px;
+  padding: 6px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Botón base */
+.segmented-btn {
+  --seg-radius: 999px;
+  --seg-padding: .55rem 1.05rem;
+  --seg-color: #1d2433;
+  --seg-color-muted: #5d6b82;
+
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: var(--seg-padding);
+  border-radius: var(--seg-radius);
+  background: transparent;
+  color: var(--seg-color);
+  border: 0;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  white-space: nowrap;
+}
+
+.segmented-btn .bi {
+  font-size: 1rem;
+  opacity: .9;
+  color: var(--seg-color-muted);
+}
+
+/* Hover */
+.segmented-btn:hover {
+  background: rgba(11, 175, 66, 0.05);
+}
+
+/* Activo */
+.segmented-btn.active {
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 3px 8px rgba(0,0,0,.06);
+  color: #0e1b32;
+}
+.segmented-btn.active .bi {
+  color: #0e1b32;
+}
+.segmented-btn.active{
+  background:#fff; /* o #eaf2ff */
+}
+
+/* En layouts estrechos que el grupo ocupe todo el ancho */
+@media (max-width: 768px){
+  .segmented-nav { display:flex; flex-wrap:wrap; }
+  .segmented-btn { flex: 1 1 auto; justify-content:center; }
+}
+
+
+/* Tarjeta derecha */
+.secure-card{
+  width: min(540px, 92%);
+  margin-inline: auto;
+  background: rgba(10,22,48,.88);
+  border: 1px solid rgba(255,255,255,.06);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 22px 16px;
+  box-shadow: 0 14px 38px rgba(0,0,0,.35);
+}
+.secure-title{
+  text-align:center;
+  margin: 0 0 12px 0;
+  font-weight: 800;
+}
+
+/* Viewport del slider (altura fija) */
+.secure-viewport{
+  position: relative;
+  height: 200px;                 /* altura de las pastillas */
+  overflow: hidden;
+}
+
+/* Slides con animación fade/slide */
+.secure-slide{
+  position:absolute; inset:0;
+  opacity:0; transform: translateY(8px);
+  transition: opacity .45s ease, transform .45s ease;
+  display:flex; align-items:center; justify-content:center;
+  
+}
+.secure-slide.is-active{
+  opacity:1; transform: translateY(0);
+  pointer-events:auto;
+}
+.secure-slide.is-out{ pointer-events:none; }
+
+/* Pastilla del tip */
+.secure-pill{
+  width:100%;
+  height: 100px; 
+  display:flex; align-items:center; gap:14px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.secure-icon i{
+  font-size: 22px;
+  color: #7fb1ff;
+  background: rgba(127,177,255,.12);
+  border: 1px solid rgba(127,177,255,.25);
+  width: 38px; height: 38px; border-radius: 10px;
+  display:grid; place-items:center;
+}
+.secure-text{ flex:1; min-width:0; }
+.secure-tip{ font-weight: 70; line-height:1.05; }
+.secure-sub{ opacity:.85; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.secure-arrow{ color:#9bb7ff; opacity:.8; }
+
+/* Navegación inferior */
+.secure-bottom{
+  margin-top: 10px;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+}
+.secure-nav{
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+  background: transparent; color:#dbe6ff;
+  display:grid; place-items:center;
+}
+.secure-nav:hover{ background: rgba(255,255,255,.06); }
+.secure-dots{ display:flex; gap:8px; }
+.secure-dot{
+  width:8px; height:8px; border-radius:50%;
+  background: #6b7ba5; border:0; opacity:.6;
+}
+.secure-dot.active{
+  background:#0d6efd; opacity:1; box-shadow:0 0 0 3px rgba(13,110,253,.15);
+}
+
+/* Asegura que el lado derecho centrá este bloque */
+.login-right{
+  display:flex; align-items:center; justify-content:center;
+  padding: 24px;
+}
+
+
+/* vista resutlados */
+.risk-gauge {
+  position: relative;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.risk-gauge svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.risk-label {
+  font-size: 12px;
+  fill: #6c757d;
+}
+
+.markdown-body {
+  line-height: 1.6;
+}
+
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+  margin-top: 5px;
+}
+
+.risk-gauge {
+  max-width: 260px;
+  margin: 0 auto;
+}

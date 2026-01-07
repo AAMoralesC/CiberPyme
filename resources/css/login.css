@@ -1,0 +1,271 @@
+/* Layout principal “split” */
+.login-split{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;   /* izquierda más ancha */
+  background:#0e2d52;                 /* fallback por si no carga el gradiente */
+}
+
+/* Fondo degradado y curvas del panel derecho */
+.login-right{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 24px;
+  background:
+    radial-gradient(1100px 700px at 90% 10%, rgba(10,120,255,.20), transparent 60%),
+    radial-gradient(900px 600px at -10% 90%, rgba(0,180,255,.18), transparent 60%),
+    linear-gradient(180deg, #0a2b52 0%, #0c3b74 100%);
+  overflow:hidden;
+}
+
+/* Panel izquierdo blanco con card redondeada */
+.login-left{
+  display:flex; align-items:center; justify-content:center;
+  background:#f7f9fc;
+  position:relative;
+}
+.login-card{
+  width:min(560px, 92%);
+  background:#fff;
+  border-radius:26px;
+  box-shadow:0 20px 60px rgba(13,30,61,.12);
+  padding:44px 40px 28px;
+}
+
+/* Logo y títulos */
+.logo-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom: 12px;         /* espacio bajo el logo */
+}
+.login-logo{ height:250px; object-fit:contain; margin-bottom:18px; }
+.login-logo2{ height:50px; object-fit:contain; margin-bottom:18px; }
+.login-title{ font-size:26px; font-weight:700; color:#2a4372; margin:6px 0 4px; }
+.login-sub{ color:#6b7a90; font-size:13px; margin-bottom:18px; }
+
+/* Formulario */
+.form-label{ font-weight:600; color:#233861; }
+.form-control{
+  width:100%;
+  border:1px solid #dfe6f1;
+  border-radius:10px;
+  padding:.72rem .9rem;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  background:#fff;
+}
+.form-control:focus{
+  border-color:#2F80FF;
+  box-shadow:0 0 0 3px rgba(47,128,255,.15);
+}
+.invalid-msg{ color:#c0392b; font-size:.85rem; margin-top:.35rem; }
+
+/* Campo password con icono/mostrar */
+.input-pass{ position:relative; display:flex; align-items:center; gap:.5rem; }
+.input-pass .bi-lock{ position:absolute; left:.75rem; color:#8aa0c5; pointer-events:none; }
+.input-pass .form-control{ padding-left:2.1rem; }
+.btn-eye{
+  position:absolute; right:.5rem; top:50%; transform:translateY(-50%);
+  background:transparent; border:0; color:#2f80ff; font-weight:600;
+}
+
+/* Botón */
+.login-btn{
+  margin-top:18px;
+  width:100%;
+  padding:.9rem 1rem;
+  border-radius:12px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+/* Sección ayuda */
+.login-help{ margin-top:22px; background:#f4f7fe; border:1px solid #e6ecf6; border-radius:14px; padding:16px; text-align:center; }
+.help-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px; }
+.help-caption{ font-size:.85rem; color:#6a7b95; }
+.help-value{ font-weight:600; color:#2b3e69; }
+.help-divider{
+  display:block; width:40px; height:3px; background:#2F80FF; border-radius:3px; margin:10px auto 0;
+}
+.login-footer{ text-align:center; color:#8ea0bf; font-size:.85rem; margin-top:18px; }
+
+/* Tarjeta de tips */
+.tips-card{
+  width:min(620px, 92%);
+  background: linear-gradient(180deg, rgba(7,28,52,.75), rgba(7,28,52,.75));
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  backdrop-filter: blur(6px);
+  color:#eaf1ff;
+  border-radius:18px;
+  padding:26px 24px;
+}
+.tips-card h3{ text-align:center; margin:0 0 14px; font-weight:700; }
+
+.tip-item{
+  display:flex; gap:14px; align-items:center;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;
+  padding:14px;
+  margin-top:12px;
+}
+.tip-icon{
+  width:44px; height:44px; border-radius:12px;
+  display:grid; place-items:center;
+  background:linear-gradient(180deg,#2f80ff,#2568d6);
+  color:#fff; font-size:22px;
+}
+.tip-title{ font-weight:700; }
+.tip-sub{ opacity:.85; font-size:.95rem; }
+
+/* Botones base (si usas Bootstrap puedes omitir) */
+.btn{ border:1px solid transparent; border-radius:10px; transition:.2s; }
+.btn-primary{ background:#2F80FF; border-color:#2F80FF; color:#fff; }
+.btn-primary:hover{ filter:brightness(.93); }
+
+/* Responsive */
+@media (max-width: 992px){
+  .login-split{ grid-template-columns: 1fr; }
+  .login-right{ order:-1; min-height:38vh; padding:32px 18px; }
+  .tips-card{ width:min(740px, 92%); }
+  .login-left{ padding:28px 12px; }
+}
+
+/* ===== Ajustes mobile finos (≤576px) ===== */
+@media (max-width: 576px){
+
+  /* 1) Banner (tips) más delgado y con padding arriba/abajo */
+  .login-right{
+    min-height: 120px;          /* era 150px */
+    padding: 16px 0 64px;       /* deja aire abajo para que la card se monte */
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+
+  /* Compactar tarjeta de tips */
+  .tips-card{
+    width: min(560px, 92%);
+    padding: 12px 12px;
+    border-radius: 14px;
+    background: rgba(7,28,52,.75);
+  }
+  .tips-card h3{ font-size: 18px; margin: 2px 0 8px; }
+  .tip-item{ padding: 10px; margin-top: 10px; }
+  .tip-icon{ width: 36px; height: 36px; font-size: 18px; border-radius: 9px; }
+  .tip-title{ font-size: 14px; }
+  .tip-sub{ font-size: 12.5px; }
+
+  /* (Opcional) Ocultar tips en móvil muy chico (≤360px) */
+  @media (max-width: 360px){
+    .tips-card{ display: none; }
+    .login-right{ padding-bottom: 28px; min-height: 90px; }
+  }
+
+  /* 2) Card blanca más superpuesta y redondeada arriba */
+  .login-left{ padding: 0 10px 18px; background: transparent; }
+  .login-card{
+    width: 100%;
+    margin: -48px auto 0;        /* MÁS superposición (era -38px) */
+    padding: 20px 14px 12px;
+    border-radius: 22px 22px 18px 18px; /* más redondeo arriba */
+    box-shadow: 0 16px 40px rgba(13,30,61,.20);
+  }
+
+  /* 3) Logo: fija alto + evita desborde */
+  .login-logo{
+    height: 200px;                /* ajusta a tu marca (36–48) */
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 8px;
+    display:block;
+  }
+
+  /* 4) Tipografías y espaciados */
+  .login-title{ font-size: 20px; margin: 6px 0 2px; }
+  .login-sub{ font-size: 12px; margin-bottom: 10px; }
+
+  .form-control{
+    border-radius: 12px;
+    padding: .9rem 1rem;
+    font-size: 16px;
+  }
+  .input-pass{ margin-top: 4px; }
+  .input-pass .form-control{ padding-left: 2.2rem; }
+  .input-pass .bi-lock{ left: .85rem; font-size: 1rem; }
+  .btn-eye{ right: .65rem; font-size: .9rem; }
+
+  .remember{ display:flex; align-items:center; gap:.5rem; margin: 10px 0 2px; }
+
+  .login-btn{
+    margin-top: 12px;
+    padding: .95rem 1rem;
+    border-radius: 26px;
+    font-weight: 700;
+    width: 100%;
+  }
+
+  /* 5) Caja de ayuda: bordes y proporciones */
+  .login-help{
+    margin-top: 14px;
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+  .help-grid{ gap: 12px; }
+  .help-caption{ font-size: .8rem; }
+  .help-value{ font-size: .95rem; }
+
+  .login-footer{ font-size: .8rem; margin-top: 10px; }
+
+  /* 6) Evita que el borde azul del banner se vea bajo la card */
+  .login-split{ background: #0c3b74; }
+}
+
+/* Caja del lado derecho */
+.tips-card {
+  background: rgba(8, 25, 54, 0.8);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 92%;
+  max-width: 520px;
+  box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+/* Ítems */
+.tip-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.tip-icon i {
+  font-size: 26px;
+  color: #7fb1ff;
+}
+
+.tip-title {
+  font-weight: 700;
+}
+
+.tip-sub {
+  opacity: .85;
+}
+
+/* Indicadores/controles del carousel sobre fondo oscuro */
+.carousel-control-prev-icon,
+.carousel-control-next-icon { filter: invert(1); }
+.carousel-indicators [data-bs-target] {
+  background-color: #0d6efd;
+  width: 10px; height: 10px; border-radius: 50%;
+}
+
+

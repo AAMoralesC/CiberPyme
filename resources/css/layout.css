@@ -1,0 +1,137 @@
+/* Shell general */
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+  background: #f7f8fa;
+}
+
+/* Colapsado: solo 72px y ancho fijo de contenido */
+.app-shell.is-collapsed {
+  grid-template-columns: 72px 1fr;
+}
+
+/* Sidebar */
+.app-aside {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+}
+
+.aside-head {
+  height: 56px;
+  padding: 0 12px;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.aside-toggle {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Nav */
+.aside-nav {
+  padding: 8px 8px 16px;
+  overflow-y: auto;
+}
+
+.aside-group {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 14px 12px 6px;
+  letter-spacing: .3px;
+}
+
+.aside-link {
+  display: flex; align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 2px 4px;
+  border-radius: 8px;
+  color: #1f2937;
+  text-decoration: none;
+}
+.aside-link i { font-size: 18px; }
+.aside-link:hover { background: #eef2ff; }
+.aside-link.active {
+  background: #e9ecef;
+  font-weight: 600;
+}
+
+/* Colapsado: oculta textos y ajusta espaciados */
+.app-shell.is-collapsed .aside-group { display: none; }
+.app-shell.is-collapsed .aside-link span { display: none; }
+.app-shell.is-collapsed .aside-link { justify-content: center; }
+/* Oculta la marca (logo/texto) cuando el panel está colapsado */
+.app-shell.is-collapsed .brand {
+  display: none;
+}
+
+/* En modo colapsado, alinea el header del aside para que el botón quede a la izquierda */
+.app-shell.is-collapsed .aside-head {
+  justify-content: flex-start;   /* antes estaba 'space-between' */
+  padding-inline: 8px;
+}
+
+/* Ajuste leve del botón en colapsado */
+.app-shell.is-collapsed .aside-toggle {
+  margin-left: 0;
+}
+
+
+/* Main y topbar */
+.app-main { display: flex; flex-direction: column; min-width: 0; }
+
+.app-topbar {
+  height: 56px;
+  background: #fff;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0; z-index: 1020;
+}
+
+/* Alinea líneas (topbar y aside comparten border-bottom/border-end de Bootstrap) */
+
+.app-content { padding: 16px; }
+
+/* User */
+.user-wrap { position: relative; }
+.user-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+  padding: 6px 10px;
+}
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #475569;
+}
+.uinfo { text-align: left; line-height: 1.2; }
+.uname { font-weight: 600; font-size: 14px; color: #0f172a; }
+.uemail { font-size: 12px; color: #64748b; }
+
+.user-menu {
+  position: absolute; right: 0; top: calc(100% + 6px);
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  min-width: 220px; padding: 6px;
+}
+.user-menu .dropdown-item {
+  width: 100%; text-align: left; padding: 8px 10px;
+  border-radius: 8px; background: transparent; border: 0;
+}
+.user-menu .dropdown-item:hover { background: #f1f5f9; }
+
+/* Tema general: neutro (no azul fuerte) */
+:root {
+  --bs-primary: #2563eb; /* si quieres otro primario, cambia aquí */
+}

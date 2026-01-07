@@ -1,0 +1,82 @@
+/* resources/js/Pages/AnalysisShow.css */
+
+/* === Estilos encapsulados solo para AnalysisShow === */
+.report-scope .report-header {
+  background: linear-gradient(135deg, #0056b3, #00b4d8);
+  color: #ffffff;
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.report-scope .report-header h4 {
+  color: #ffffff !important;
+}
+
+.report-scope .site-logo {
+  height: 80px;
+}
+
+.report-scope .company-logo {
+  height: 120px;
+  width: 120px;
+  object-fit: contain;
+}
+
+/* ⚠️ Antes era .card global — ahora solo dentro del scope */
+.report-scope .card {
+  border-radius: 10px !important;
+  border: none !important;
+}
+
+.report-scope .card-header {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+}
+
+/* Botón superior */
+.report-scope .top-actions { margin-top: -0.25rem; }
+
+/* Gauge y card a lo ancho */
+.report-scope .risk-gauge svg {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+.report-scope .risk-wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* Recomendaciones */
+.report-scope .recommend-card {
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+  border-left: 5px solid #0d6efd;
+}
+.report-scope .recommend-card:hover {
+  background: #e9f2ff;
+  transform: translateY(-3px);
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.2);
+}
+
+/* Pasos */
+.report-scope .step-item {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-left: 5px solid #0d6efd;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+.report-scope .step-item small { color: #6c757d; }
+
+/* Conclusión */
+.report-scope .conclusion-box {
+  border-left: 6px solid #198754;
+  background: #f6fff9;
+  padding: 15px 20px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}

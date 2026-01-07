@@ -1,0 +1,125 @@
+/* Scope para no contaminar otras vistas */
+.reports-like .page-title {
+  font-weight: 700;
+}
+
+/* Card/tabla igual que Resultados */
+.reports-like .results-card {
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.reports-like thead th {
+  background: #f8f9fa;
+  font-weight: 600;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.reports-like .table > :not(caption) > * > * {
+  padding: 0.9rem 1rem; /* misma densidad */
+  vertical-align: middle;
+  border-bottom-color: #f1f3f5;
+}
+
+/* Logo pequeño como en listados */
+.reports-like .client-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+}
+
+.reports-like .placeholder {
+  background: #f1f3f5;
+  border: 1px dashed #dee2e6;
+}
+
+/* Botón píldora con icono (mismo patrón visual de “Resultados”) */
+.reports-like .pill-action {
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding-left: .6rem;
+  padding-right: .8rem;
+}
+
+.reports-like .pill-action .icon {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #ced4da;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+
+/* Modal sencillo */
+.modal-backdrop-custom {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1050;
+}
+.modal-card {
+  background: #fff; border-radius: 8px; width: min(1100px, 96vw);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; max-height: 90vh;
+}
+.modal-header, .modal-footer { padding: 12px 16px; border-bottom: 1px solid #e9ecef; }
+.modal-footer { border-top: 1px solid #e9ecef; border-bottom: 0; }
+.modal-body { padding: 12px 16px; }
+
+/* Área que se imprime como A4 */
+.print-a4 {
+  padding: 16px;
+  background: #fff;
+}
+
+/* Reglas de impresión: quita fondos del modal y ajusta márgenes */
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .modal-backdrop-custom, .modal-card, .modal-header, .modal-footer { box-shadow: none; background: transparent; }
+  .modal-backdrop-custom { position: static; background: transparent; }
+  .modal-card { width: auto; max-height: none; }
+  .modal-header, .modal-footer { display: none !important; }
+  .modal-body { padding: 0; max-height: unset; overflow: visible; }
+  .print-a4 { padding: 0; }
+}
+
+/* === Área fija A4 para html2pdf === */
+.print-a4 {
+  width: 794px;         /* 210mm aprox a 96dpi */
+  margin: 0 auto;       /* centrar */
+  background: #fff;
+}
+
+/* Paginado controlado por CSS */
+.html2pdf__page-break { page-break-before: always; }
+
+/* Mejoras para impresión */
+@media print {
+  /* aseguramos ancho */
+  .print-a4 { width: 794px !important; }
+
+  /* evita que sombras/blur ensucien la rasterización */
+  .card, .shadow-sm, .shadow {
+    box-shadow: none !important;
+  }
+
+  /* banners con gradiente: html2canvas a veces lo apaga.
+     usa color sólido de fallback o un degradado simple. */
+  .report-header {
+    background: linear-gradient(90deg, #0d6efd, #0aa2c0);
+  }
+
+  /* nada sticky/fixed dentro del área a capturar */
+  .top-actions { display: none !important; }
+
+  /* textos más nítidos en raster */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
