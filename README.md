@@ -1,61 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Capstone – Plataforma de Diagnóstico y Reportes para PYMES  
+## CIBERPYME
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyecto académico desarrollado como **Capstone** durante la carrera de Ingeniería en Informática en **Duoc UC**.
 
-## About Laravel
+Aplicación web orientada a evaluar el nivel de **ciberseguridad de pequeñas y medianas empresas**, mediante
+checklist de diagnóstico, **análisis automático con IA** y **reportes descargables en PDF** que entregan
+recomendaciones y planes de acción.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🎯 Objetivo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Proveer una herramienta accesible para que PYMES puedan:
 
-## Learning Laravel
+- Evaluar su madurez en ciberseguridad mediante checklist dinámico.
+- Obtener puntajes globales y por categoría.
+- Recibir recomendaciones generadas automáticamente según brechas detectadas.
+- Descargar reportes ejecutivos en PDF para auditorías o toma de decisiones.
+- Controlar accesos mediante gestión de usuarios y roles.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🚀 Funcionalidades
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Módulo | Descripción |
+|------|------------|
+| 🔐 **Autenticación y Seguridad** | Login y registro de usuarios, gestión de roles y control de accesos. |
+| 📝 **Diagnóstico Dinámico** | Preguntas organizadas por categorías con cálculo automático de puntaje. |
+| 🤖 **Análisis mediante IA** | Generación de recomendaciones y planes de acción mediante integración con OpenAI API. |
+| 📄 **Reportes PDF** | Exportación de reportes con resultados, métricas y recomendaciones. |
+| 👥 **Gestión de Usuarios** | Administración básica de cuentas y permisos. |
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🏗️ Arquitectura
 
-### Premium Partners
+| Capa | Tecnología |
+|----|----|
+| Frontend | React / JavaScript / HTML / CSS |
+| Backend | Laravel – PHP |
+| Base de Datos | MySQL |
+| Reportes | Html2PDF |
+| Emailing | SMTP |
+| Inteligencia Artificial | OpenAI API |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## ⚙️ Stack Tecnológico
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" width="45" title="PHP"/>
+  <img src="https://cdn.simpleicons.org/laravel/FF2D20" width="45" title="Laravel"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="45" title="React"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="45" title="MySQL"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="45" title="JavaScript"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="45" title="HTML5"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="45" title="CSS3"/>
+</div>
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 📌 Alcance y estado del proyecto
 
-## Security Vulnerabilities
+- El proyecto cuenta con las **funcionalidades principales completamente operativas**.
+- Algunos **módulos secundarios y mejoras complementarias** quedaron pendientes de implementación.
+- La aplicación fue desarrollada y evaluada en **entorno local (localhost)**.
+- **No se realizó despliegue en un entorno de hosting o producción**, dado su carácter académico.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 👥 Equipo de trabajo
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyecto desarrollado en conjunto con:
+
+* Equipo:  Juan Carlos Toledo - Andres Alejandro Morales - Matias Ignacio Bascuñan
+* Correo: ju.toledof@duocuc.cl - andr.moralesc@duocuc.cl - m.bascunanr@duocuc.cl
+
+---
